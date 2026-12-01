@@ -4,7 +4,7 @@ import React, { useState } from "react";
   import rt from  './assets/Rt.png'
   import osis from './assets/osis.png'
   import red from './assets/red.png'
-  import without from './assets/WithoutData.png'
+  import without from './assets/withoutData.png'
   import black from './assets/black.jpeg'
   import pengaduan from './assets/pengaduan.png'
   import blue from './assets/blue.png'
@@ -170,7 +170,23 @@ export default function Projects() {
     ],
     techStack: ["Canva", "Figma"],
     demoLink: "#"
+  },
+  {
+    title: "a", 
+    shortDesc: "a", 
+    category: "a",
+    filterGroup: "a",
+    image: design,
+    background :  "a",
+    features: [
+      "Eksplorasi konsep layout dan hierarki tipografi profesional",
+      "Pemilihan palet warna dan aset visual sesuai identitas brand korporat",
+      "Penyusunan file siap cetak (print-ready) dengan standar resolusi tinggi"
+    ],
+    techStack: ["Canva", "Figma"],
+    demoLink: "#"
   }
+    
   ];
 
   // Logika filter proyek

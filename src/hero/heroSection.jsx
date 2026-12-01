@@ -3,6 +3,7 @@ import { ArrowDown } from 'lucide-react';
 import { OceanHeroCanvas } from './OceanHeroCanvas';
 import { FlyingSeagull } from './FlyingSeagull';
 import { TactileButton } from '../ui/TactileButton';
+import { HeroPhysicsStage } from './HeroPhysicsStage';
 import './heroSection.css';
 
 export default function HeroSection() {
@@ -21,8 +22,12 @@ export default function HeroSection() {
         data-aos-duration="1000"
       style={{ width: '100vw', marginLeft: 'calc(50% - 50vw)' }}
     >
-      <h1 className="ocean-hero__title" data-aos="fade-down"
-        data-aos-duration="1000">Portofolio <br />Galang Cipta</h1>
+      <div className="ocean-hero__title-group">
+        <HeroPhysicsStage
+          onSplash={(x, y, intensity) => oceanRef.current?.triggerSplash(x, y, intensity)}
+          onRipple={(x, y, size) => oceanRef.current?.triggerRipple(x, y, size)}
+        />
+      </div>
       
       {/* 1. Background Canvas Laut Full Mengisi Bagian Atas */}
       <div className="ocean-hero__canvas">

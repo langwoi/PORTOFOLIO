@@ -2,17 +2,27 @@ import { useState, useRef, useCallback, useImperativeHandle, forwardRef } from '
 import { motion } from 'framer-motion';
 
 const INITIAL_LETTERS = [
-  { id: 'r1', char: 'G', wordIdx: 0, letterIdx: 0 },
-  { id: 'e1', char: 'A', wordIdx: 0, letterIdx: 1 },
-  { id: 'y1', char: 'L', wordIdx: 0, letterIdx: 2 },
-  { id: 'h1', char: 'A', wordIdx: 0, letterIdx: 3 },
-  { id: 'a1', char: 'N', wordIdx: 0, letterIdx: 4 },
-  { id: 'n1', char: 'G', wordIdx: 0, letterIdx: 5 },
-  { id: 'd1', char: 'C', wordIdx: 1, letterIdx: 0 },
-  { id: 'a2', char: 'I', wordIdx: 1, letterIdx: 1 },
-  { id: 's1', char: 'P', wordIdx: 1, letterIdx: 2 },
-  { id: 't1', char: 'T', wordIdx: 1, letterIdx: 3 },
-  { id: 'r2', char: 'A', wordIdx: 1, letterIdx: 4 },
+  { id: 'p1', char: 'P', wordIdx: 0, letterIdx: 0 },
+  { id: 'p2', char: 'o', wordIdx: 0, letterIdx: 1 },
+  { id: 'p3', char: 'r', wordIdx: 0, letterIdx: 2 },
+  { id: 'p4', char: 't', wordIdx: 0, letterIdx: 3 },
+  { id: 'p5', char: 'o', wordIdx: 0, letterIdx: 4 },
+  { id: 'p6', char: 'f', wordIdx: 0, letterIdx: 5 },
+  { id: 'p7', char: 'o', wordIdx: 0, letterIdx: 6 },
+  { id: 'p8', char: 'l', wordIdx: 0, letterIdx: 7 },
+  { id: 'p9', char: 'i', wordIdx: 0, letterIdx: 8 },
+  { id: 'p10', char: 'o', wordIdx: 0, letterIdx: 9 },
+  { id: 'r1', char: 'G', wordIdx: 1, letterIdx: 0 },
+  { id: 'e1', char: 'a', wordIdx: 1, letterIdx: 1 },
+  { id: 'y1', char: 'l', wordIdx: 1, letterIdx: 2 },
+  { id: 'h1', char: 'a', wordIdx: 1, letterIdx: 3 },
+  { id: 'a1', char: 'n', wordIdx: 1, letterIdx: 4 },
+  { id: 'n1', char: 'g', wordIdx: 1, letterIdx: 5 },
+  { id: 'd1', char: 'C', wordIdx: 2, letterIdx: 0 },
+  { id: 'a2', char: 'i', wordIdx: 2, letterIdx: 1 },
+  { id: 's1', char: 'p', wordIdx: 2, letterIdx: 2 },
+  { id: 't1', char: 't', wordIdx: 2, letterIdx: 3 },
+  { id: 'r2', char: 'a', wordIdx: 2, letterIdx: 4 },
 ];
 
 export const HeroPhysicsStage = forwardRef(
@@ -227,8 +237,9 @@ export const HeroPhysicsStage = forwardRef(
       duckExpression
     }));
 
-    const word1 = letters.filter((l) => l.wordIdx === 0);
-    const word2 = letters.filter((l) => l.wordIdx === 1);
+    const portfolio = letters.filter((l) => l.wordIdx === 0);
+    const word1 = letters.filter((l) => l.wordIdx === 1);
+    const word2 = letters.filter((l) => l.wordIdx === 2);
 
     const renderLetter = (letter) => {
       const isGrabbed = activeGrabbedId === letter.id;
@@ -259,7 +270,7 @@ export const HeroPhysicsStage = forwardRef(
           }}
           whileHover={{ scale: 1.12 }}
           whileTap={{ scale: 1.25 }}
-          className="relative inline-block cursor-grab active:cursor-grabbing select-none p-1 sm:p-2 mx-0.5 sm:mx-1 pointer-events-auto"
+          className="hero-physics-stage__letter"
         >
           <motion.div
             animate={
@@ -276,31 +287,9 @@ export const HeroPhysicsStage = forwardRef(
               delay: phaseDelay,
               ease: 'easeInOut'
             }}
-            className="relative"
+            className="hero-physics-stage__letter-inner"
           >
-            <div className="absolute -bottom-4 left-1 right-1 h-4 bg-[#c4ad82]/40 rounded-full blur-[4px] transform scale-y-50" />
-            <div className="absolute -bottom-3 left-2 right-2 h-3 bg-[#0284c7]/50 rounded-full blur-[3px]" />
-
-            <span
-              className="absolute top-1 sm:top-2 left-0.5 text-[32px] sm:text-5xl md:text-6xl font-black text-[#041628] tracking-tight select-none pointer-events-none"
-              aria-hidden="true"
-            >
-              {letter.char}
-            </span>
-            <span
-              className="absolute top-0.5 sm:top-1.5 left-0.5 text-[32px] sm:text-5xl md:text-6xl font-black text-[#0369a1] tracking-tight select-none pointer-events-none"
-              aria-hidden="true"
-            >
-              {letter.char}
-            </span>
-            <span
-              className="absolute top-0.5 left-0 text-[32px] sm:text-5xl md:text-6xl font-black text-[#0284c7] tracking-tight select-none pointer-events-none"
-              aria-hidden="true"
-            >
-              {letter.char}
-            </span>
-
-            <span className="relative z-10 block text-[32px] sm:text-5xl md:text-6xl font-black text-white tracking-tight drop-shadow-[0_6px_16px_rgba(2,132,199,0.35)]">
+            <span className="hero-physics-stage__glyph">
               {letter.char}
             </span>
           </motion.div>
@@ -309,14 +298,18 @@ export const HeroPhysicsStage = forwardRef(
     };
 
     return (
-      <div className="relative z-20 w-full flex items-center justify-center">
-        {/* Menggunakan flex-row agar kata GALANG & CIPTA berjejer menyamping */}
-        <div className="flex flex-row items-center justify-center gap-x-2 sm:gap-x-4 py-1 max-w-full px-2">
-          <div className="flex items-center justify-center">
-            {word1.map(renderLetter)}
+      <div className="hero-physics-stage" role="heading" aria-level="1">
+        <div className="hero-physics-stage__words">
+          <div className="hero-physics-stage__word">
+            {portfolio.map(renderLetter)}
           </div>
-          <div className="flex items-center justify-center">
-            {word2.map(renderLetter)}
+          <div className="hero-physics-stage__name">
+            <div className="hero-physics-stage__word">
+              {word1.map(renderLetter)}
+            </div>
+            <div className="hero-physics-stage__word">
+              {word2.map(renderLetter)}
+            </div>
           </div>
         </div>
       </div>

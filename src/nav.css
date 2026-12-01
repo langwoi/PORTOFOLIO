@@ -1,16 +1,22 @@
 
-
 /* Navbar Full Kiri Kanan */
 .brut-navbar {
   background: var(--pantai); 
-  padding: 1rem 0; /* Padding vertikal saja, horizontal diatur di dalam */
+  padding: 1rem 0; 
   position: sticky;
-  top: 0;
+  top: 24px;
+  margin-top: 16px;
   z-index: 1000;
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  margin-right: calc(-50vw + 50%);
+  width: fit-content;
+  max-width: 90%;
+  margin-left: auto;
+  margin-right: auto;
   box-sizing: border-box;
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  border-radius: 25px;
+  transition: all 0.25s ease;
 }
 
 .brut-navbar .container-fluid {
@@ -44,10 +50,55 @@
   padding: .5rem 1.25rem; 
   text-decoration: none; 
   display: inline-block; 
+  padding: 6px 14px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.15s ease,
+    box-shadow 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .brut-nav-link:hover { 
   text-decoration: underline; 
   text-decoration-thickness: 3px; 
   color: blanchedalmond; 
+  transform: translateY(-2px);
+}
+.brut-nav-link:active{
+  transform: translate(2px,2px) scale(0.96);
+  box-shadow: 0px 0px 0px #1111;
+  background-color: #00006e;
+  border-color: #111111;
+}
+@media (max-width : 767.98px) {
+  .brut-navbar {
+    width: 92%;
+    max-width: 92%;
+    top: 12px;
+    margin-top: 12px;
+    padding: 0.75rem;
+    border-radius: 20px;
+  }
+  .brut-navbar .container-fluid {
+    flex-wrap: wrap;
+    padding: 1.1rem;
+    padding-right:1.1rem ;
+    row-gap: 0.5rem;
+  }
+  .brand{
+    font-size: 1.35rem;
+  }
+  .brand strong {
+    font-size: 1.65rem;
+  }
+  .brut-navbar .navbar-collapse {
+    flex-basis: 100%;
+    width: 100%;
+  }
+  .brut-navbar .navbar-nav {
+    width: 100%;
+    gap: 6px;
+    padding-top: 0.5rem;
+  }
 }

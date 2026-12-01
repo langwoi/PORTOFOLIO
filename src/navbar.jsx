@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './nav.css';
 
-export default function Navbar({ brandName = "GalangCipsss" }) {
+export default function Navbar({ brandName = "GalangCips" }) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("top");
 
@@ -26,22 +26,23 @@ export default function Navbar({ brandName = "GalangCipsss" }) {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+  
 
   return (
-    <nav className="brut-navbar navbar navbar-expand-md fixed-top bg-white">
+    <nav className="brut-navbar navbar navbar-expand-md fixed-top bg-white rounded-lg">
       <div className="container-fluid px-4">
         <a className="brand" href="#top">
-          Porto<strong>{brandName}</strong>
+          <strong>{brandName}</strong>
         </a>
         
         <button 
-          className="navbar-toggler border-3 border-dark rounded-0 bg-white shadow-sm" 
+          className="navbar-toggler border-2 border-dark rounded-0 bg-white shadow-sm" 
           type="button" 
           onClick={() => setIsOpen(!isOpen)}
           aria-controls="menu" 
           aria-expanded={isOpen} 
           aria-label="Buka menu"
-          style={{ boxShadow: '3px 3px 0 #ffffff' }}
+          style={{ boxShadow: '2px 2px 0 #ffffff' }}
         >
           <span className="navbar-toggler-icon"></span>
         </button>
