@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import Hero from './hero'
-//import './frame.css'
-//import './nav.css'
+import './frame.css'
+import './nav.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import Navbar from './navbar';
 import Projects from './projects'
