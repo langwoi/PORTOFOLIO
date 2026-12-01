@@ -14,13 +14,10 @@ import Contact from './Contact'
 import Footer from './hero/footerLaut'
 import AOS from 'aos';
 import 'aos/dist/aos.css';
-<<<<<<< HEAD
 import './depan.css';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css'
-=======
 import { Terminal } from 'lucide-react';
->>>>>>> 5a1d9245708caf81a69dd3fb41f6744cf93be0ea
 
 const OPENING_DURATION = 3000;
 
