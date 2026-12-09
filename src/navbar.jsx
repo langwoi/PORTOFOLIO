@@ -3,33 +3,20 @@ import './nav.css';
 
 export default function Navbar({ brandName = "GalangCips" }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled,setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState("top");
 
-  // Efek untuk mendeteksi posisi scroll halaman
   useEffect(() => {
-    const sections = document.querySelectorAll("section, div[id]");
-    
-    const handleScroll = () => {
-      const scrollPos = window.scrollY + 200; // Offset agar deteksi lebih pas
+    const handleScroll = () => setIsScrolled(window.scrollY > 40);
 
-      sections.forEach((section) => {
-        const top = section.offsetTop;
-        const height = section.offsetHeight;
-        const id = section.getAttribute("id");
-
-        if (scrollPos >= top && scrollPos < top + height) {
-          if (id) setActiveSection(id);
-        }
-      });
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
   
 
   return (
-    <nav className="brut-navbar navbar navbar-expand-md fixed-top bg-white rounded-lg">
+    <nav className={`brut-navbar navbar navbar-expand-md fixed-top rounded-lg ${isScrolled ? 'is-scrolled' : ''} `}>
       <div className="container-fluid px-4">
         <a className="brand" href="#top">
           <strong>{brandName}</strong>
