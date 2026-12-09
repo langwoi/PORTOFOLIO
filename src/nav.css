@@ -1,22 +1,31 @@
-
 /* Navbar Full Kiri Kanan */
 .brut-navbar {
-  background: var(--pantai); 
+  background: transparent;
+  backdrop-filter: none;
   padding: 1rem 0; 
   position: sticky;
-  top: 24px;
-  margin-top: 16px;
+  top: 0;
+  margin-top: 0;
   z-index: 1000;
-  width: fit-content;
-  max-width: 90%;
+  width: 100%;
+  max-width: 100%;
   margin-left: auto;
   margin-right: auto;
   box-sizing: border-box;
   font-family: "Bebas Neue", sans-serif;
   font-weight: 600;
   font-style: normal;
+  border-radius: 0;
+  interpolate-size: allow-keywords;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.brut-navbar.is-scrolled{
+  background: var(--pantai); 
+  top: 12px;
+  margin-top: 16px;
+  width: fit-content;
+  max-width: 90%;
   border-radius: 25px;
-  transition: all 0.25s ease;
 }
 
 .brut-navbar .container-fluid {
@@ -78,6 +87,20 @@
     top: 12px;
     margin-top: 12px;
     padding: 0.75rem;
+    border-radius: 20px;
+  }
+  .brut-navbar {
+    width: 100%;
+    max-width: 100%;
+    top: 0;
+    margin-top: 0;
+    border-radius: 0;
+  }
+
+  .brut-navbar.is-scrolled {
+    width: 92%;
+    max-width: 92%;
+    top: 12px;
     border-radius: 20px;
   }
   .brut-navbar .container-fluid {
